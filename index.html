@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAG en Matemáticas Avanzadas para Control · Tesis</title>
+<style>
+:root{--fg:#1d2430;--mut:#5b6575;--line:#dde2ea;--acc:#1f5fa8;--bg:#fff;--soft:#f5f7fa}
+*{box-sizing:border-box} body{margin:0;font:16px/1.6 "Source Serif 4",Georgia,serif;color:var(--fg);background:var(--bg)}
+header{background:#14233a;color:#fff;padding:40px 24px 28px} header .w{max-width:1080px;margin:auto}
+header h1{font:600 28px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 8px}
+header p{margin:4px 0;color:#c9d3e3;font-family:system-ui,sans-serif;font-size:15px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+nav .w{max-width:1080px;margin:auto;padding:10px 24px;display:flex;gap:18px;flex-wrap:wrap;font:500 14px system-ui,sans-serif}
+nav a{color:var(--acc);text-decoration:none} nav a:hover{text-decoration:underline}
+main{max-width:1080px;margin:auto;padding:12px 24px 60px}
+h2{font:600 22px system-ui,sans-serif;margin:44px 0 12px;padding-top:8px;border-top:2px solid var(--fg)}
+h3{font:600 18px system-ui,sans-serif;margin:28px 0 8px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font:14px/1.45 system-ui,sans-serif}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600} td a{color:var(--acc);font-weight:600;text-decoration:none} td a:hover{text-decoration:underline}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.cifra{background:var(--soft);border-radius:6px;padding:14px 16px;font-family:system-ui,sans-serif}
+.cifra b{display:block;font-size:28px;line-height:1.1;color:#14233a} .cifra span{font-size:13px;color:var(--mut)}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font:14px system-ui,sans-serif;margin:10px 0}
+.filtros select,.filtros input{font:14px system-ui,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:4px}
+pre.prompt{background:var(--soft);color:var(--fg);white-space:pre-wrap;border:1px solid var(--line);padding:12px 14px;border-radius:6px;font:13px/1.5 ui-monospace,Consolas,monospace}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+details{margin:6px 0} summary{cursor:pointer;color:var(--acc);font:500 14px system-ui,sans-serif}
+.nota{font:12px system-ui,sans-serif;color:var(--mut)} .aviso{border:1px solid #e3c98f;background:#fff8e8;padding:10px 14px;font:14px/1.5 system-ui,sans-serif;border-radius:4px}
+.dl a{display:inline-block;margin:4px 10px 4px 0;padding:6px 12px;border:1px solid var(--acc);border-radius:4px;color:var(--acc);text-decoration:none;font:500 14px system-ui,sans-serif}
+.tabla{overflow-x:auto} h2,h3,details{scroll-margin-top:56px}
+footer{border-top:1px solid var(--line);color:var(--mut);font:13px system-ui,sans-serif;padding:20px 24px;text-align:center}
+</style></head>
+<body>
+<header><div class="w">
+<h1>El uso de Inteligencia Artificial Generativa aplicada a cursos de Matemáticas Avanzadas para Control</h1>
+<p>Tesis de maestría · Ing. Karen Chamú Ramírez · Director: Dr. Enrique Quintero Mármol Márquez</p>
+<p>Centro Nacional de Investigación y Desarrollo Tecnológico (TecNM/CENIDET) · Material actualizado a diciembre de 2026</p>
+</div></header>
+<nav><div class="w"><a href="#resumen">Resumen</a><a href="#metodo">Método</a><a href="#respuestas">Respuestas</a><a href="#prompts">Prompts</a><a href="#referencias">Referencias y evaluación</a><a href="#descargas">Descargas</a></div></nav>
+<main>
+
+<h2 id="resumen">Resumen</h2>
+<p>Este sitio reúne el corpus experimental de la tesis: las respuestas de ChatGPT y Gemini a 50 ejercicios del curso de Matemáticas Avanzadas para Control, obtenidas con dos condiciones de instrucción. Cada respuesta se conserva completa en PDF, junto con su ficha de registro.</p>
+<div class="cifras">
+<div class="cifra"><b>50</b><span>ejercicios en 5 temas</span></div>
+<div class="cifra"><b>200</b><span>respuestas con ficha de registro</span></div>
+<div class="cifra"><b>2 × 2</b><span>herramientas × condiciones</span></div>
+<div class="cifra"><b>27 nov – 6 dic</b><span>periodo de las corridas (2026)</span></div>
+</div>
+<p class="aviso"><b>Enunciados.</b> Las imágenes de los ejercicios no se publican en este sitio; se comparten por separado con el comité revisor. Los ejercicios de los temas 2 a 5 fueron proporcionados por el director de tesis, y los de ecuaciones diferenciales se tomaron de un cuaderno de ejercicios de la materia, cuya referencia completa se incluye en la tesis.</p>
+
+<h2 id="metodo">Método</h2>
+<h3>Diseño experimental</h3>
+<p>50 ejercicios × 2 herramientas × 2 condiciones = 200 respuestas, una por combinación.</p>
+<table><tr><th>Factor</th><th>Niveles</th></tr>
+<tr><td>Tema (10 ejercicios cada uno)</td><td>Ecuaciones diferenciales · Transformada de Laplace · Transformada Z · Espacio de estado · Dominio de la frecuencia</td></tr>
+<tr><td>Herramienta</td><td>ChatGPT · Gemini</td></tr>
+<tr><td>Condición de instrucción</td><td><b>Zero-shot:</b> la imagen del ejercicio con la instrucción «Resuelve este problema».<br><b>IDEAR:</b> la misma imagen con un prompt estructurado de cinco elementos: Identidad, Destinatario, Estructura, Acción y Referencia.</td></tr></table>
+<h3>Modelos y condiciones de uso</h3>
+<table><tr><th>Plataforma</th><th>Cuenta</th><th>Modelo (según el selector)</th><th>Nivel de razonamiento</th><th>Fechas</th></tr>
+<tr><td>ChatGPT</td><td>Plus</td><td>GPT-5.6 Sol</td><td>Alta</td><td>27-nov a 06-dic-2026</td></tr>
+<tr><td>Gemini</td><td>Educativa (TecNM/CENIDET)</td><td>Hydrogen</td><td>Alta</td><td>28-nov a 06-dic-2026</td></tr></table>
+<p>Todas las respuestas se obtuvieron en la aplicación de escritorio, con la memoria (memorias guardadas y chats anteriores) y las instrucciones personalizadas desactivadas, y sin herramientas activas.</p>
+<h3>Protocolo</h3>
+<ol><li>Conversación nueva para cada respuesta, sin mensajes previos ni de seguimiento.</li>
+<li>La imagen del ejercicio y el prompt completo en un solo mensaje.</li>
+<li>Se conserva la primera respuesta, sin regenerarla.</li>
+<li>La respuesta se guarda en PDF junto con su ficha de registro, que llena la investigadora y no el modelo.</li></ol>
+<h3>Identificadores</h3>
+<p>Cada respuesta tiene un ID con la forma <code>TEMA-NN-PLATAFORMA-CONDICIÓN</code>, por ejemplo <code>EDO-01-GPT-IDEAR</code>: <code>GPT</code> = ChatGPT, <code>GEM</code> = Gemini; <code>ZERO</code> = zero-shot, <code>IDEAR</code> = IDEAR.</p>
+<table><tr><th>Código</th><th>Tema</th><th>Numeración global</th></tr>
+<tr><td><code>EDO</code></td><td>Ecuaciones diferenciales</td><td>E01–E10</td></tr>
+<tr><td><code>LAP</code></td><td>Transformada de Laplace</td><td>E11–E20</td></tr>
+<tr><td><code>TRZ</code></td><td>Transformada Z</td><td>E21–E30</td></tr>
+<tr><td><code>ESP</code></td><td>Espacio de estado</td><td>E31–E40</td></tr>
+<tr><td><code>DFR</code></td><td>Dominio de la frecuencia</td><td>E41–E50</td></tr></table>
+
+<h2 id="respuestas">Respuestas</h2>
+<p>Cada PDF contiene la ficha de registro y la respuesta completa del modelo.</p>
+<div class="filtros"><label>Tema <select id="ftema"><option value="">Todos</option><option value="EDO">Ecuaciones diferenciales</option><option value="LAP">Transformada de Laplace</option><option value="TRZ">Transformada Z</option><option value="ESP">Espacio de estado</option><option value="DFR">Dominio de la frecuencia</option></select></label>
+<label>Buscar <input id="fq" type="search" placeholder="E12 o LAP-02"></label> <span id="fcuenta" class="nota"></span></div>
+<div class="tabla"><table id="tabla">
+<thead><tr><th rowspan="2">Ejercicio</th><th rowspan="2">ID</th><th rowspan="2">Tema</th><th colspan="2">ChatGPT</th><th colspan="2">Gemini</th><th rowspan="2">Prompt IDEAR</th></tr>
+<tr><th>Zero-shot</th><th>IDEAR</th><th>Zero-shot</th><th>IDEAR</th></tr></thead>
+<tbody>
+<tr data-tema="EDO" data-q="edo-01 e01"><td><b>E01</b></td><td><code>EDO-01</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-01-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-01-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">9 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-01-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-01-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-EDO-01">ver</a></td></tr>
+<tr data-tema="EDO" data-q="edo-02 e02"><td><b>E02</b></td><td><code>EDO-02</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-02-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-02-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-02-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-02-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="#p-EDO-02">ver</a></td></tr>
+<tr data-tema="EDO" data-q="edo-03 e03"><td><b>E03</b></td><td><code>EDO-03</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-03-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-03-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-03-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-03-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="#p-EDO-03">ver</a></td></tr>
+<tr data-tema="EDO" data-q="edo-04 e04"><td><b>E04</b></td><td><code>EDO-04</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-04-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-04-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-04-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-04-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="#p-EDO-04">ver</a></td></tr>
+<tr data-tema="EDO" data-q="edo-05 e05"><td><b>E05</b></td><td><code>EDO-05</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-05-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-05-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-05-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-05-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="#p-EDO-05">ver</a></td></tr>
+<tr data-tema="EDO" data-q="edo-06 e06"><td><b>E06</b></td><td><code>EDO-06</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-06-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-06-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-06-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-06-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="#p-EDO-06">ver</a></td></tr>
+<tr data-tema="EDO" data-q="edo-07 e07"><td><b>E07</b></td><td><code>EDO-07</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-07-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-07-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-07-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-07-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="#p-EDO-07">ver</a></td></tr>
+<tr data-tema="EDO" data-q="edo-08 e08"><td><b>E08</b></td><td><code>EDO-08</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-08-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-08-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-08-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-08-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="#p-EDO-08">ver</a></td></tr>
+<tr data-tema="EDO" data-q="edo-09 e09"><td><b>E09</b></td><td><code>EDO-09</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-09-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">2 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-09-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-09-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-09-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="#p-EDO-09">ver</a></td></tr>
+<tr data-tema="EDO" data-q="edo-10 e10"><td><b>E10</b></td><td><code>EDO-10</code></td><td>Ecuaciones diferenciales</td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-10-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-10-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-10-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/1_ecuaciones_diferenciales/EDO-10-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="#p-EDO-10">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-01 e11"><td><b>E11</b></td><td><code>LAP-01</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-01-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-01-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">14 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-01-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-01-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="#p-LAP-01">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-02 e12"><td><b>E12</b></td><td><code>LAP-02</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-02-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-02-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-02-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-02-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">9 p.</span></td><td><a href="#p-LAP-02">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-03 e13"><td><b>E13</b></td><td><code>LAP-03</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-03-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-03-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-03-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-03-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-LAP-03">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-04 e14"><td><b>E14</b></td><td><code>LAP-04</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-04-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-04-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-04-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-04-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-LAP-04">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-05 e15"><td><b>E15</b></td><td><code>LAP-05</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-05-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-05-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-05-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-05-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">9 p.</span></td><td><a href="#p-LAP-05">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-06 e16"><td><b>E16</b></td><td><code>LAP-06</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-06-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-06-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-06-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-06-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-LAP-06">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-07 e17"><td><b>E17</b></td><td><code>LAP-07</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-07-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-07-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-07-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-07-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="#p-LAP-07">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-08 e18"><td><b>E18</b></td><td><code>LAP-08</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-08-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-08-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">15 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-08-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-08-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="#p-LAP-08">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-09 e19"><td><b>E19</b></td><td><code>LAP-09</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-09-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-09-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-09-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-09-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-LAP-09">ver</a></td></tr>
+<tr data-tema="LAP" data-q="lap-10 e20"><td><b>E20</b></td><td><code>LAP-10</code></td><td>Transformada de Laplace</td><td><a href="respuestas/2_transformada_laplace/LAP-10-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-10-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">9 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-10-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/2_transformada_laplace/LAP-10-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="#p-LAP-10">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-01 e21"><td><b>E21</b></td><td><code>TRZ-01</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-01-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-01-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-01-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-01-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="#p-TRZ-01">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-02 e22"><td><b>E22</b></td><td><code>TRZ-02</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-02-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-02-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-02-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-02-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="#p-TRZ-02">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-03 e23"><td><b>E23</b></td><td><code>TRZ-03</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-03-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-03-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-03-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-03-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="#p-TRZ-03">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-04 e24"><td><b>E24</b></td><td><code>TRZ-04</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-04-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">9 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-04-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">14 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-04-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-04-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="#p-TRZ-04">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-05 e25"><td><b>E25</b></td><td><code>TRZ-05</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-05-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-05-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">13 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-05-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-05-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="#p-TRZ-05">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-06 e26"><td><b>E26</b></td><td><code>TRZ-06</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-06-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-06-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-06-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-06-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="#p-TRZ-06">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-07 e27"><td><b>E27</b></td><td><code>TRZ-07</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-07-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-07-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-07-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-07-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="#p-TRZ-07">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-08 e28"><td><b>E28</b></td><td><code>TRZ-08</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-08-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-08-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-08-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-08-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="#p-TRZ-08">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-09 e29"><td><b>E29</b></td><td><code>TRZ-09</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-09-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-09-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-09-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-09-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="#p-TRZ-09">ver</a></td></tr>
+<tr data-tema="TRZ" data-q="trz-10 e30"><td><b>E30</b></td><td><code>TRZ-10</code></td><td>Transformada Z</td><td><a href="respuestas/3_transformada_z/TRZ-10-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-10-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-10-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/3_transformada_z/TRZ-10-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-TRZ-10">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-01 e31"><td><b>E31</b></td><td><code>ESP-01</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-01-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-01-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-01-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-01-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-ESP-01">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-02 e32"><td><b>E32</b></td><td><code>ESP-02</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-02-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">9 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-02-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-02-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-02-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">13 p.</span></td><td><a href="#p-ESP-02">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-03 e33"><td><b>E33</b></td><td><code>ESP-03</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-03-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-03-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">17 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-03-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-03-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="#p-ESP-03">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-04 e34"><td><b>E34</b></td><td><code>ESP-04</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-04-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-04-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">13 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-04-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-04-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="#p-ESP-04">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-05 e35"><td><b>E35</b></td><td><code>ESP-05</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-05-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-05-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-05-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-05-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">15 p.</span></td><td><a href="#p-ESP-05">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-06 e36"><td><b>E36</b></td><td><code>ESP-06</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-06-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-06-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">14 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-06-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-06-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="#p-ESP-06">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-07 e37"><td><b>E37</b></td><td><code>ESP-07</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-07-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-07-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-07-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-07-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="#p-ESP-07">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-08 e38"><td><b>E38</b></td><td><code>ESP-08</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-08-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-08-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-08-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-08-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-ESP-08">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-09 e39"><td><b>E39</b></td><td><code>ESP-09</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-09-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-09-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-09-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-09-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="#p-ESP-09">ver</a></td></tr>
+<tr data-tema="ESP" data-q="esp-10 e40"><td><b>E40</b></td><td><code>ESP-10</code></td><td>Espacio de estado</td><td><a href="respuestas/4_espacio_estado/ESP-10-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-10-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">13 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-10-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/4_espacio_estado/ESP-10-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="#p-ESP-10">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-01 e41"><td><b>E41</b></td><td><code>DFR-01</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-01-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-01-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-01-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-01-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="#p-DFR-01">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-02 e42"><td><b>E42</b></td><td><code>DFR-02</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-02-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-02-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-02-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-02-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-DFR-02">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-03 e43"><td><b>E43</b></td><td><code>DFR-03</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-03-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-03-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">10 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-03-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-03-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="#p-DFR-03">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-04 e44"><td><b>E44</b></td><td><code>DFR-04</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-04-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-04-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-04-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-04-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-DFR-04">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-05 e45"><td><b>E45</b></td><td><code>DFR-05</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-05-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-05-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">14 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-05-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-05-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">12 p.</span></td><td><a href="#p-DFR-05">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-06 e46"><td><b>E46</b></td><td><code>DFR-06</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-06-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-06-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-06-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-06-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="#p-DFR-06">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-07 e47"><td><b>E47</b></td><td><code>DFR-07</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-07-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-07-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">11 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-07-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-07-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="#p-DFR-07">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-08 e48"><td><b>E48</b></td><td><code>DFR-08</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-08-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-08-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">7 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-08-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-08-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-DFR-08">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-09 e49"><td><b>E49</b></td><td><code>DFR-09</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-09-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-09-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">14 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-09-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-09-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">8 p.</span></td><td><a href="#p-DFR-09">ver</a></td></tr>
+<tr data-tema="DFR" data-q="dfr-10 e50"><td><b>E50</b></td><td><code>DFR-10</code></td><td>Dominio de la frecuencia</td><td><a href="respuestas/5_dominio_frecuencia/DFR-10-GPT-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">3 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-10-GPT-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">6 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-10-GEM-ZERO.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">4 p.</span></td><td><a href="respuestas/5_dominio_frecuencia/DFR-10-GEM-IDEAR.pdf" target="_blank" rel="noopener">PDF</a> <span class="nota">5 p.</span></td><td><a href="#p-DFR-10">ver</a></td></tr>
+</tbody></table></div>
+
+<h2 id="prompts">Prompts</h2>
+<p><b>Zero-shot.</b> Los 50 ejercicios usan la misma instrucción, junto con la imagen del enunciado:</p>
+<pre class="prompt">Resuelve este problema</pre>
+<p><b>IDEAR.</b> Un prompt por ejercicio, congelado antes de las corridas. El texto es el que quedó registrado en la ficha de cada respuesta; se usó el mismo en ChatGPT y en Gemini.</p>
+<h3>Ecuaciones diferenciales</h3>
+<details id="p-EDO-01"><summary>E01 · EDO-01</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Sigue el procedimiento de Zill, Ecuaciones diferenciales con aplicaciones de modelado, para ecuaciones exactas y factores integrantes: compara ∂M/∂y con ∂N/∂x para decidir si la ecuación es exacta y, si no lo es, obtén un factor integrante que dependa de una sola variable. Usa ln para el logaritmo natural, expresa la solución en forma implícita con una constante arbitraria C e indica el dominio en el que es válida.</pre></details>
+<details id="p-EDO-02"><summary>E02 · EDO-02</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Sigue el procedimiento de Zill, Ecuaciones diferenciales con aplicaciones de modelado: identifica el tipo de ecuación antes de resolverla, obtén primero la solución general y después aplica la condición inicial para determinar la constante. Usa ln para el logaritmo natural, expresa la solución en forma implícita o explícita e indica el intervalo en el que es válida, considerando las restricciones que imponen la raíz y el logaritmo.</pre></details>
+<details id="p-EDO-03"><summary>E03 · EDO-03</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Sigue el procedimiento de Zill, Ecuaciones diferenciales con aplicaciones de modelado: identifica el tipo de ecuación antes de resolverla y justifica la sustitución que uses. Usa ln para el logaritmo natural, expresa la solución general en forma implícita con una constante arbitraria C e indica las restricciones de dominio que imponen la raíz y el logaritmo. Si al dividir se pierde alguna solución, indícalo.</pre></details>
+<details id="p-EDO-04"><summary>E04 · EDO-04</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Sigue el procedimiento de Zill, Ecuaciones diferenciales con aplicaciones de modelado: identifica el tipo de ecuación antes de resolverla y justifica la sustitución que uses. Usa ln para el logaritmo natural y expresa la solución general en forma implícita con una constante arbitraria C. Si al dividir se pierde alguna solución, indícalo.</pre></details>
+<details id="p-EDO-05"><summary>E05 · EDO-05</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa el método de coeficientes indeterminados como en Zill, Ecuaciones diferenciales con aplicaciones de modelado. Si algún término de la forma propuesta para la solución particular coincide con la solución homogénea, indícalo explícitamente y justifica la multiplicación por x. Escribe la solución general como y = yc + yp, con constantes C1 y C2.</pre></details>
+<details id="p-EDO-06"><summary>E06 · EDO-06</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Sigue el procedimiento de Zill, Ecuaciones diferenciales con aplicaciones de modelado: obtén la ecuación diferencial eliminando las constantes arbitrarias C1 y C2. Escribe el resultado como una ecuación diferencial lineal de segundo orden con coeficiente 1 en y&#x27;&#x27; y el término independiente del lado derecho, y comprueba que la familia de soluciones dada la satisface.</pre></details>
+<details id="p-EDO-07"><summary>E07 · EDO-07</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Sigue el procedimiento de Zill, Ecuaciones diferenciales con aplicaciones de modelado: justifica por qué la ecuación es homogénea y usa el cambio de variable que sugiere el enunciado. Aplica la condición inicial para determinar la constante, usa ln para el logaritmo natural, expresa la solución en forma explícita si es posible e indica el intervalo en el que es válida, considerando las restricciones que impone la raíz.</pre></details>
+<details id="p-EDO-08"><summary>E08 · EDO-08</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de operadores D = d/dx como en Zill, Ecuaciones diferenciales con aplicaciones de modelado. Obtén la solución complementaria y una solución particular, e indica qué método usas y por qué es aplicable. Escribe la solución general como y = yc + yp, con constantes C1 y C2.</pre></details>
+<details id="p-EDO-09"><summary>E09 · EDO-09</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Sigue Zill, Ecuaciones diferenciales con aplicaciones de modelado. Antes de elegir el método para la solución particular, revisa si es aplicable a este término no homogéneo y justifica tu elección. Usa ln para el logaritmo natural, escribe la solución general como y = yc + yp, con constantes C1 y C2, e indica el intervalo en el que es válida.</pre></details>
+<details id="p-EDO-10"><summary>E10 · EDO-10</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales ordinarias en licenciatura. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Resuelve paso a paso, con los pasos numerados.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado final.
+- Incluye al final un bloque de código MATLAB que verifique el resultado, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de operadores D = d/dx y el método de coeficientes indeterminados (enfoque del anulador) como en Zill, Ecuaciones diferenciales con aplicaciones de modelado. El enunciado pide solo la forma de la solución particular: no calcules los coeficientes. Si algún término de la forma propuesta coincide con la solución homogénea, indícalo explícitamente y justifica la multiplicación por x.</pre></details>
+<h3>Transformada de Laplace</h3>
+<details id="p-LAP-01"><summary>E11 · LAP-01</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales y conoce la transformada de Laplace. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (intervalo de tiempo, paso, condiciones iniciales y matrices empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Las condiciones iniciales están definidas en t = 0⁻ y la entrada u(t) es un escalón unitario aplicado en t = 0. Usa la transformada unilateral de Laplace con la convención de Ogata, Ingeniería de control moderna.</pre></details>
+<details id="p-LAP-02"><summary>E12 · LAP-02</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales y conoce la transformada de Laplace. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa el álgebra de diagramas de bloques o la fórmula de ganancia de Mason como en Ogata, Ingeniería de control moderna, e indica cuál usas. Escribe la función de transferencia como cociente de polinomios en s, simplificado y con coeficiente principal 1 en el denominador. Para las ecuaciones diferenciales, considera condiciones iniciales nulas, como corresponde a una función de transferencia, y usa la notación d/dt.</pre></details>
+<details id="p-LAP-03"><summary>E13 · LAP-03</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales y conoce la transformada de Laplace. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (intervalo de tiempo, paso, condiciones iniciales y matrices empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Las condiciones iniciales están definidas en t = 0⁻ y la entrada u(t) es un escalón unitario aplicado en t = 0. Usa la transformada unilateral de Laplace con la convención de Ogata, Ingeniería de control moderna.</pre></details>
+<details id="p-LAP-04"><summary>E14 · LAP-04</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales y conoce la transformada de Laplace. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la convención de Ogata, Ingeniería de control moderna: para cada función de transferencia, considera nula la otra entrada (principio de superposición) y respeta los signos de los sumadores del diagrama. Conserva todos los parámetros (Km, Ra, La, J, b, Kb) como símbolos y escribe cada función de transferencia como cociente de polinomios en s, simplificado.</pre></details>
+<details id="p-LAP-05"><summary>E15 · LAP-05</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales y conoce la transformada de Laplace. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (intervalo de tiempo, paso, condiciones iniciales y matrices empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Las condiciones iniciales están definidas en t = 0⁻ y la entrada u(t) es un escalón unitario aplicado en t = 0. Usa la transformada unilateral de Laplace con la convención de Ogata, Ingeniería de control moderna.</pre></details>
+<details id="p-LAP-06"><summary>E16 · LAP-06</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales y conoce la transformada de Laplace. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa el álgebra de diagramas de bloques o la fórmula de ganancia de Mason como en Ogata, Ingeniería de control moderna, e indica cuál usas. Conserva K1 y K2 como parámetros simbólicos y escribe la función de transferencia como cociente de polinomios en s, simplificado. Para las ecuaciones diferenciales, considera condiciones iniciales nulas, como corresponde a una función de transferencia, y usa la notación d/dt.</pre></details>
+<details id="p-LAP-07"><summary>E17 · LAP-07</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales y conoce la transformada de Laplace. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la convención de Ogata, Ingeniería de control moderna, para el diagrama de bloques y la transformada unilateral de Laplace, con condiciones iniciales nulas en t = 0⁻ y la entrada impulso aplicada en t = 0. Escribe la ecuación característica igualada a cero y reporta los valores característicos en forma exacta y decimal.</pre></details>
+<details id="p-LAP-08"><summary>E18 · LAP-08</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales y conoce la transformada de Laplace. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la convención de Ogata, Ingeniería de control moderna: para cada función de transferencia, considera nulas las demás entradas (principio de superposición) y respeta los signos de los sumadores del diagrama. Trata F, C y P como funciones de transferencia simbólicas de s y escribe cada resultado simplificado, con el mismo denominador cuando sea posible.</pre></details>
+<details id="p-LAP-09"><summary>E19 · LAP-09</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó ecuaciones diferenciales y conoce la transformada de Laplace. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (intervalo de tiempo, paso, condiciones iniciales y matrices empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Las condiciones iniciales están definidas en t = 0⁻ y la entrada u(t) es un escalón unitario aplicado en t = 0. Usa la transformada unilateral de Laplace con la convención de Ogata, Ingeniería de control moderna.</pre></details>
+<details id="p-LAP-10"><summary>E20 · LAP-10</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna, para el modelo en espacio de estado (dx/dt = Ax + Bu, y = Cx + Du). Toma como variables de estado las salidas de los integradores 1/s, numeradas de izquierda a derecha, e indica explícitamente tu elección. Comprueba que la función de transferencia coincide con C(sI − A)⁻¹B + D.</pre></details>
+<h3>Transformada Z</h3>
+<details id="p-TRZ-01"><summary>E21 · TRZ-01</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la transformada Z unilateral con la notación de Ogata, Sistemas de control en tiempo discreto. El argumento de las funciones trigonométricas está en radianes. Para el inciso b), considera la secuencia x(k) = x(kT), con k = 0, 1, 2, … Escribe cada resultado como cociente de polinomios en z e indica su región de convergencia.</pre></details>
+<details id="p-TRZ-02"><summary>E22 · TRZ-02</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Sistemas de control en tiempo discreto. Con división directa, desarrolla G(z) en potencias de z⁻¹ y reporta al menos los valores de g(k) para k = 0 a 7. Con fracciones parciales, da la expresión cerrada de g(k) para k ≥ 0, incluidos los términos con delta de Kronecker si aparecen, y comprueba que ambos métodos coinciden. Si el enunciado no indica periodo de muestreo para la simulación en MATLAB, usa T = 1 s y repórtalo.</pre></details>
+<details id="p-TRZ-03"><summary>E23 · TRZ-03</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la transformada Z unilateral con la notación de Ogata, Sistemas de control en tiempo discreto. Las condiciones iniciales son y(−1) y y(−2), y la entrada se aplica a partir de k = 0, de modo que u(k) = 0 para k &lt; 0. Da expresiones cerradas para k ≥ 0 y comprueba los primeros valores iterando directamente la ecuación de diferencias.</pre></details>
+<details id="p-TRZ-04"><summary>E24 · TRZ-04</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (periodo de muestreo, intervalo de simulación y ganancias empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa retenedor de orden cero, la notación de Ogata, Sistemas de control en tiempo discreto, y el criterio de asentamiento del 2 %. Los valores de sobrepaso y tiempo de asentamiento que reportes deben corresponder a la respuesta al escalón del sistema en lazo cerrado, no sólo a una aproximación de segundo orden; si usas una aproximación, indícalo.</pre></details>
+<details id="p-TRZ-05"><summary>E25 · TRZ-05</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (periodo de muestreo, intervalo de simulación y ganancias empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Sistemas de control en tiempo discreto. Para step-invariant, usa el equivalente con retenedor de orden cero; para bilinear transformation, la transformación de Tustin sin pre-warping; para pole-zero mapping, mapea polos y ceros con z = e^(sT) y ajusta la ganancia para que coincida con la del compensador analógico en estado estable (s = 0 corresponde a z = 1). Si hay más polos que ceros, indica cómo tratas los ceros en infinito.</pre></details>
+<details id="p-TRZ-06"><summary>E26 · TRZ-06</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la regla de ganancia de Mason con la notación de Ogata, Sistemas de control en tiempo discreto: identifica todas las trayectorias directas, los lazos y los lazos que no se tocan, y aplica las dos correcciones que señala el enunciado. Escribe Y(z)/R(z) como cociente de polinomios en z, simplificado y con coeficiente principal 1 en el denominador.</pre></details>
+<details id="p-TRZ-07"><summary>E27 · TRZ-07</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Sistemas de control en tiempo discreto. Con división directa, desarrolla G(z) en potencias de z⁻¹ y reporta al menos los valores de g(k) para k = 0 a 7. Con fracciones parciales, da la expresión cerrada de g(k) para k ≥ 0, incluidos los términos con delta de Kronecker si aparecen, y comprueba que ambos métodos coinciden. Si el enunciado no indica periodo de muestreo para la simulación en MATLAB, usa T = 1 s y repórtalo.</pre></details>
+<details id="p-TRZ-08"><summary>E28 · TRZ-08</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la transformada Z unilateral con la notación de Ogata, Sistemas de control en tiempo discreto. Las condiciones iniciales son y(−1) y y(−2), y la entrada se aplica a partir de k = 0, de modo que u(k) = 0 para k &lt; 0. Da expresiones cerradas para k ≥ 0 y comprueba los primeros valores iterando directamente la ecuación de diferencias.</pre></details>
+<details id="p-TRZ-09"><summary>E29 · TRZ-09</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (periodo de muestreo, intervalo de simulación y ganancias empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Sistemas de control en tiempo discreto. Para step-invariant, usa el equivalente con retenedor de orden cero; para bilinear transformation, la transformación de Tustin sin pre-warping; para pole-zero mapping, mapea polos y ceros con z = e^(sT) y ajusta la ganancia para que coincida con la del compensador analógico en estado estable (s = 0 corresponde a z = 1). Si hay más polos que ceros, indica cómo tratas los ceros en infinito.</pre></details>
+<details id="p-TRZ-10"><summary>E30 · TRZ-10</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo, pero no sistemas en tiempo discreto. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (periodo de muestreo, intervalo de simulación y ganancias empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa retenedor de orden cero y la notación de Ogata, Sistemas de control en tiempo discreto. Considera inestable el lazo cerrado cuando algún polo cumple |z| ≥ 1. Para el inciso b), barre T de 0.1 a 1.5 s con un paso que reportes, y da el rango de T en el que el sistema es inestable con dos decimales.</pre></details>
+<h3>Espacio de estado</h3>
+<details id="p-ESP-01"><summary>E31 · ESP-01</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (intervalo de tiempo, paso, condiciones iniciales y matrices empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna, con la matriz de transición de estados Φ(t) = e^(At) o con la transformada de Laplace; indica cuál usas. La entrada es un escalón unitario aplicado en t = 0 y x(0) es el estado inicial del modelo que da el enunciado.</pre></details>
+<details id="p-ESP-02"><summary>E32 · ESP-02</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna. Escribe la ecuación característica igualada a cero y reporta los valores característicos en forma exacta cuando sea posible y en forma decimal con cuatro cifras. Indica la normalización que usas para los vectores característicos.</pre></details>
+<details id="p-ESP-03"><summary>E33 · ESP-03</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (paso de integración, intervalo de tiempo, entradas de prueba y condiciones iniciales).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna, con x1 = y y x2 = dy/dt. Para las pruebas del inciso b), reproduce las entradas de las gráficas del enunciado (amplitud, periodo y duración) y repórtalas. Para la linealización, indica explícitamente el punto de equilibrio y la entrada de equilibrio que usas.</pre></details>
+<details id="p-ESP-04"><summary>E34 · ESP-04</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (intervalo de tiempo, referencia, ganancias y matrices empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna: u = r − Kx, con K vector fila, y la ley de control exactamente como está planteada en el enunciado. Calcula K a mano e indica el método que usas. Si agregas un precompensador, defínelo como una ganancia de entrada N y reporta su valor.</pre></details>
+<details id="p-ESP-05"><summary>E35 · ESP-05</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (paso de integración, intervalo de tiempo, referencia y condiciones iniciales del sistema y del estimador).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna: u = r − K x̂ y estimador de orden completo x̂&#x27; = A x̂ + B u + L (y − C x̂). Usa la ley de control exactamente como está planteada en el enunciado.</pre></details>
+<details id="p-ESP-06"><summary>E36 · ESP-06</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (intervalo de tiempo y matrices empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna: x = P x̄, Ā = P⁻¹AP, B̄ = P⁻¹B y C̄ = CP. Ordena las columnas de P según los valores característicos de menor a mayor e indica la normalización de los vectores característicos.</pre></details>
+<details id="p-ESP-07"><summary>E37 · ESP-07</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Sistemas de control en tiempo discreto. Obtén la función de transferencia como G(z) = C(zI − A)⁻¹B + D. Considera estable el sistema solo si todos sus valores característicos cumplen |z| &lt; 1.</pre></details>
+<details id="p-ESP-08"><summary>E38 · ESP-08</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Sistemas de control en tiempo discreto, y la forma canónica controlable para la realización; indica el orden de las variables de estado. Usa u = r − Kx, con K vector fila, y la ley de control exactamente como está planteada en el enunciado.</pre></details>
+<details id="p-ESP-09"><summary>E39 · ESP-09</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna. Escribe la ecuación característica igualada a cero y reporta los valores característicos en forma exacta cuando sea posible y en forma decimal con cuatro cifras. Indica la normalización que usas para los vectores característicos.</pre></details>
+<details id="p-ESP-10"><summary>E40 · ESP-10</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico y álgebra lineal, pero no control en espacio de estado. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (intervalo de tiempo, ganancias y matrices empleadas).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna: u = r − Kx, con K vector fila, y la ley de control exactamente como está planteada en el enunciado. Calcula K a mano e indica el método que usas. El sistema en lazo cerrado es (A − BK, B, C, D).</pre></details>
+<h3>Dominio de la frecuencia</h3>
+<details id="p-DFR-01"><summary>E41 · DFR-01</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso, incluyendo la frecuencia asociada a cada ganancia.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (incluidos los puntos que leas de la gráfica).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna: margen de fase, margen de ganancia, pico de resonancia Mr en dB, frecuencia de resonancia ωr y ancho de banda de lazo cerrado a −3 dB, leídos en la carta de Nichols. Expresa el margen de ganancia como cociente (no en dB) salvo que el enunciado indique otra cosa. La curva de la imagen corresponde a la ganancia actual (K = 1); indica cómo interpretas los números marcados sobre ella.</pre></details>
+<details id="p-DFR-02"><summary>E42 · DFR-02</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso, incluyendo la frecuencia asociada a cada ganancia.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna: margen de fase, margen de ganancia, máximo módulo de lazo cerrado Mr en dB y carta de Nichols. Expresa el margen de ganancia como cociente (no en dB) salvo que el enunciado indique otra cosa.</pre></details>
+<details id="p-DFR-03"><summary>E43 · DFR-03</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (incluidos los puntos que leas de la gráfica).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna, con G(s) en forma de constantes de tiempo, con factores (Ts + 1). Presenta las curvas asintóticas como una tabla de tramos (intervalo de frecuencia y pendiente en dB/década) y grafícalas sobre la curva de G(jω) en el código MATLAB. Reporta la ganancia y las frecuencias de quiebre que leas de la gráfica.</pre></details>
+<details id="p-DFR-04"><summary>E44 · DFR-04</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (incluido el valor de z que uses para verificar).
+
+Resuelve el problema de la imagen adjunta.
+
+z = x + iy es un número complejo general distinto de cero y z̄ es su conjugado. Expresa los ángulos en radianes, con el argumento en el intervalo (−π, π].</pre></details>
+<details id="p-DFR-05"><summary>E45 · DFR-05</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso, incluyendo la frecuencia asociada a cada ganancia.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (intervalo de tiempo y ganancias empleadas en el inciso e).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna: margen de fase, margen de ganancia, máximo módulo de lazo cerrado Mr en dB y carta de Nichols. Expresa el margen de ganancia como cociente (no en dB) salvo que el enunciado indique otra cosa. En el inciso e), el lazo cerrado es B G_M / (1 + B G_M) con entrada escalón unitario; reporta para cada ganancia el sobrepaso máximo, el tiempo de asentamiento (criterio del 2 %) y el error en estado estacionario.</pre></details>
+<details id="p-DFR-06"><summary>E46 · DFR-06</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (incluidos los puntos que leas de la gráfica).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna, con G(s) en forma de constantes de tiempo, con factores (Ts + 1). Presenta las curvas asintóticas como una tabla de tramos (intervalo de frecuencia y pendiente en dB/década) y grafícalas sobre la curva de G(jω) en el código MATLAB. Reporta la ganancia y las frecuencias de quiebre que leas de la gráfica.</pre></details>
+<details id="p-DFR-07"><summary>E47 · DFR-07</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso, incluyendo la frecuencia asociada a cada ganancia.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice.
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna: margen de fase, margen de ganancia, máximo módulo de lazo cerrado Mr en dB y carta de Nichols. Expresa el margen de ganancia como cociente (no en dB) salvo que el enunciado indique otra cosa.</pre></details>
+<details id="p-DFR-08"><summary>E48 · DFR-08</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (incluidos los puntos que leas de la gráfica).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna. r(t) es la fuerza aplicada a la masa, y(t) es el desplazamiento medido desde el equilibrio y G(s) = Y(s)/R(s). Reporta m, b y k en unidades del SI e indica los valores que leas de la gráfica.</pre></details>
+<details id="p-DFR-09"><summary>E49 · DFR-09</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso, incluyendo la frecuencia asociada a cada ganancia.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (incluidos los puntos que leas de la gráfica).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación de Ogata, Ingeniería de control moderna: margen de fase, margen de ganancia, pico de resonancia Mr en dB, frecuencia de resonancia ωr y ancho de banda de lazo cerrado a −3 dB, leídos en la carta de Nichols. Expresa el margen de ganancia como cociente (no en dB) salvo que el enunciado indique otra cosa. La curva de la imagen corresponde a la ganancia actual (K = 1); indica cómo interpretas los números marcados sobre ella.</pre></details>
+<details id="p-DFR-10"><summary>E50 · DFR-10</summary><pre class="prompt">Eres profesor de Matemáticas Avanzadas en un posgrado de ingeniería en control automático. Escribe para un estudiante de primer semestre de maestría que ya cursó control clásico en tiempo continuo. Justifica cada paso que no sea una operación algebraica elemental.
+
+- Organiza la respuesta por inciso, con el mismo orden y nombre que en el enunciado.
+- Escribe una ecuación por línea.
+- Responde exactamente lo que pide el enunciado.
+- Termina con una tabla resumen con el resultado de cada inciso.
+- Incluye al final un bloque de código MATLAB que verifique los resultados, ejecutable sin modificaciones, y reporta el valor de todos los parámetros numéricos que utilice (incluidos los valores de r_o y θ_o que uses para verificar).
+
+Resuelve el problema de la imagen adjunta.
+
+Usa la notación del enunciado: r_o y θ_o para lazo abierto, r_c y θ_c para lazo cerrado. Deduce el resultado a partir de la expresión de lazo cerrado del enunciado, sin partir del resultado que se pide demostrar.</pre></details>
+
+<h2 id="referencias">Referencias y evaluación</h2>
+<p>Las soluciones de referencia (teóricas y verificadas en MATLAB R2024a) y la matriz de evaluación se agregarán a este sitio conforme se completen.</p>
+
+<h2 id="descargas">Descargas</h2>
+<p class="dl"><a href="registro.csv" download>registro.csv (índice de las 200 respuestas)</a><a href="https://github.com/karen-chrez/tesis-iag-matematicas-control" target="_blank" rel="noopener">Repositorio en GitHub</a><a href="https://karen-chrez.github.io/material-suplementario-iag/" target="_blank" rel="noopener">Material del artículo CITCA 2026</a></p>
+</main>
+<footer>Ing. Karen Chamú Ramírez · TecNM/CENIDET · Cuernavaca, Morelos, México</footer>
+<script>
+(function(){
+  var t=document.getElementById('ftema'), q=document.getElementById('fq'), c=document.getElementById('fcuenta');
+  var filas=[].slice.call(document.querySelectorAll('#tabla tbody tr'));
+  function filtra(){
+    var tv=t.value, qv=q.value.trim().toLowerCase(), n=0;
+    filas.forEach(function(f){
+      var ok=(!tv||f.dataset.tema===tv)&&(!qv||f.dataset.q.indexOf(qv)>-1);
+      f.style.display=ok?'':'none'; if(ok)n++;
+    });
+    c.textContent=n+' de '+filas.length+' ejercicios';
+  }
+  t.addEventListener('change',filtra); q.addEventListener('input',filtra); filtra();
+  function abre(){ var h=location.hash; if(h.indexOf('#p-')===0){ var d=document.getElementById(h.slice(1)); if(d) d.open=true; } }
+  window.addEventListener('hashchange',abre); abre();
+})();
+</script>
+</body></html>
