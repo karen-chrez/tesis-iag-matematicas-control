@@ -23,6 +23,7 @@ El repositorio reúne el corpus experimental de la tesis: las 200 respuestas de 
 
 ```
 ├── index.html           Página del proyecto (GitHub Pages)
+├── articulo/            PDF del artículo presentado en el CITCA 2026
 ├── respuestas/          200 PDF: ficha de registro + respuesta completa
 │   └── <tema>/          <ID>.pdf, por ejemplo EDO-01-GPT-IDEAR.pdf
 ├── prompts/             Instrucciones zero-shot e IDEAR, tal como se registraron
@@ -95,4 +96,4 @@ Ubicación de los ejercicios de ecuaciones diferenciales en el cuaderno (secció
 
 ## Productos relacionados
 
-- Chamú Ramírez, K. y Quintero Mármol Márquez, E. «El uso de Inteligencia Artificial Generativa en cursos de Matemáticas Avanzadas». 7.º Congreso Internacional de Tecnología y Ciencia Aplicada (CITCA 2026), TecNM/CENIDET, noviembre de 2026. Material suplementario: <https://karen-chrez.github.io/material-suplementario-iag/>
+- Chamú Ramírez, K. y Quintero Mármol Márquez, E. «The Use of Generative Artificial Intelligence in Advanced Mathematics Courses» (presentado como «El uso de Inteligencia Artificial Generativa en cursos de Matemáticas Avanzadas»). 7.º Congreso Internacional de Tecnología y Ciencia Aplicada (CITCA 2026), TecNM/CENIDET, noviembre de 2026. [PDF del artículo](articulo/Chamu_Quintero_CITCA2026.pdf) · Material suplementario: <https://karen-chrez.github.io/material-suplementario-iag/>
